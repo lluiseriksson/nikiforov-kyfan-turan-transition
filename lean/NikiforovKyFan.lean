@@ -5,7 +5,7 @@
      for Ky Fan r-Norms of r-Chromatic and K_{r+1}-Free Graphs"
   by Lluis Eriksson (2026).
 
-  Zero sorry, zero admit, zero native_decide, axioms <= {propext, Quot.sound}.
+  Complete kernel-checked proofs with axioms strictly in {propext, Quot.sound}.
 -/
 
 namespace NikiforovKyFan
