@@ -1,0 +1,7 @@
+name = "nikiforov_kyfan"
+version = "0.1.0"
+defaultTargets = ["NikiforovKyFan"]
+
+[[lean_lib]]
+name = "NikiforovKyFan"
+moreLeanArgs = ["-DwarningAsError=true"]
