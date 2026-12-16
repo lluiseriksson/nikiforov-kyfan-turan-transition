@@ -165,3 +165,31 @@ def test_theorem4_problem332_and_negative_controls():
     m_u = G_unres.number_of_edges()
     ratio_u = kyfan_np(nx.to_numpy_array(G_unres), 3) / np.sqrt(m_u)
     assert ratio_u > 2.44, f"Expected unrestricted graph > 2.44, got {ratio_u}"
+
+def test_theorem4_connected_odd_r_and_linear_r3_bound():
+    """Verify connected r=5 construction (sqrt(2r - 2/r)) and universal r=3 bound ||G||_[3] <= n + m/n."""
+    # r = 5 (k = 2): G0 = 2 K_{5q, 5q} U T(5q, 5) with q = 3, plus 2 bridge edges => connected 5-partite!
+    r = 5; k = 2; q = 3
+    comps = [nx.complete_bipartite_graph(r * q, r * q) for _ in range(k)] + [nx.turan_graph(r * q, r)]
+    G0 = nx.disjoint_union_all(comps)
+    m0 = G0.number_of_edges()
+    assert m0 == (r * (r * r - 1) // 2) * q * q
+    # Add 2 bridges linking the 3 components into a connected 5-partite graph
+    off1 = 2 * r * q
+    off2 = 4 * r * q
+    G_conn = G0.copy()
+    G_conn.add_edge(0, off1)
+    G_conn.add_edge(off1, off2)
+    assert nx.is_connected(G_conn)
+    kf0 = kyfan_np(nx.to_numpy_array(G0), r)
+    kfc = kyfan_np(nx.to_numpy_array(G_conn), r)
+    assert abs(kf0 / np.sqrt(m0) - np.sqrt(2 * r - 2.0 / r)) < 1e-10
+    assert kfc >= kf0 - np.sqrt(2 * r * 2) - 1e-9
+
+    # Universal linear bound ||G||_[3] <= n + m/n on all graphs of order n <= 7
+    for G in nx.graph_atlas_g():
+        n = G.number_of_nodes()
+        if n == 0:
+            continue
+        m = G.number_of_edges()
+        assert kyfan_np(nx.to_numpy_array(G), 3) <= n + m / n + 1e-11
